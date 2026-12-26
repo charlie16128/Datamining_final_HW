@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 import matplotlib
 matplotlib.use("Agg")
-from matplotlib import dates as mdates, pyplot as plt
+from matplotlib import dates as mdates, font_manager, pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -55,22 +55,30 @@ def select_cases(comparison, anomaly):
 
 
 def nav_chart(path, navs, initial):
-    colors = ["#274B78", "#8C5523", "#21796A"]
+    font = "PMingLiU"
+    try:
+        font_manager.findfont(font_manager.FontProperties(family=[font]), fallback_to_default=False)
+    except ValueError:
+        font = "DejaVu Serif"
+
     labels = ["Similarity", "A  FP-Growth", "D  LOF + Logistic"]
-    fig, ax = plt.subplots(figsize=(8.1, 3.35), layout="constrained")
-    for (method, nav), color, label in zip(navs.items(), colors, labels):
-        ax.plot(nav.date, (nav.nav / initial - 1) * 100, label=label, color=color, linewidth=1.8)
-    ax.axhline(0, color="#525C65", linewidth=0.75)
-    dates = next(iter(navs.values())).date
-    ax.set_xlim(dates.iloc[0], dates.iloc[-1])
-    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
-    ax.set_ylabel("Net return (%)")
-    ax.grid(axis="y", alpha=0.25)
-    ax.spines[["right", "top"]].set_visible(False)
-    ax.legend(loc="best", frameon=False, fontsize=9)
-    fig.savefig(path, dpi=170)
-    plt.close(fig)
+    line_styles = ["--", ":", "-"]
+    with plt.rc_context({"font.family": font}):
+        fig, ax = plt.subplots(figsize=(8.1, 3.35), layout="constrained")
+        ax.axhline(0, color="#B0B0B0", linewidth=0.75, zorder=1)
+        for nav, style, label in zip(navs.values(), line_styles, labels, strict=True):
+            ax.plot(nav.date, (nav.nav / initial - 1) * 100, label=label,
+                    color="black", linestyle=style, linewidth=1.6)
+        dates = next(iter(navs.values())).date
+        ax.set_xlim(dates.iloc[0], dates.iloc[-1])
+        ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
+        ax.set_ylabel("Net return (%)")
+        ax.grid(axis="y", color="#D9D9D9", linewidth=0.65)
+        ax.spines[["right", "top"]].set_visible(False)
+        ax.legend(loc="best", frameon=False, fontsize=9)
+        fig.savefig(path, dpi=170)
+        plt.close(fig)
 
 
 def run(settings, settings_path, raw, processed, output):

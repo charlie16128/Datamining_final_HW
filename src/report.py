@@ -15,8 +15,15 @@ from docx.shared import Inches, Pt, RGBColor
 from .common import FEATURES, LABEL_NAMES, METHODS, METHOD_NAMES, ROOT, config
 
 REPORT_NAME = "K線型態與三日漲跌預測_期末報告.docx"
-FONT = "Noto Sans CJK TC"
-DARK = "283C50"
+FONT = "PMingLiU"
+TABLE_HEADER = "E6E6E6"
+
+
+def set_font(fonts):
+    for attribute in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme", "csTheme"):
+        fonts.attrib.pop(qn(f"w:{attribute}"), None)
+    for attribute in ("ascii", "hAnsi", "eastAsia", "cs"):
+        fonts.set(qn(f"w:{attribute}"), FONT)
 
 
 def format_document(doc):
@@ -25,14 +32,16 @@ def format_document(doc):
     section.left_margin = section.right_margin = Inches(0.78)
     section.top_margin, section.bottom_margin = Inches(0.68), Inches(0.70)
     section.footer_distance = Inches(0.29)
+    defaults = doc.styles.element.find(qn("w:docDefaults"))
+    set_font(defaults.find(".//" + qn("w:rFonts")))
     for name, points in [("Normal", 11), ("Title", 26), ("Subtitle", 12), ("Heading 1", 20), ("Heading 2", 13)]:
         style = doc.styles[name]
         style.font.name = FONT
         style.font.size = Pt(points)
         style.font.color.rgb = RGBColor(0, 0, 0)
-        style._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), FONT)
+        set_font(style._element.get_or_add_rPr().rFonts)
     normal = doc.styles["Normal"].paragraph_format
-    normal.line_spacing, normal.space_after = 1.35, Pt(7)
+    normal.line_spacing, normal.space_after = Pt(19), Pt(7)
     for name in ("Title", "Subtitle"):
         style = doc.styles[name]
         properties = style._element.get_or_add_pPr()
@@ -42,20 +51,27 @@ def format_document(doc):
         style.font.italic = False
     title = doc.styles["Title"]
     title.font.bold = True
+    title.paragraph_format.line_spacing = Pt(36)
     title.paragraph_format.space_after = Pt(13)
     title.paragraph_format.keep_with_next = True
     for name in ("Heading 1", "Heading 2"):
         style = doc.styles[name]
         style.font.bold = True
+        style.paragraph_format.line_spacing = Pt(30 if name == "Heading 1" else 20)
         style.paragraph_format.space_before = Pt(9)
         style.paragraph_format.space_after = Pt(5)
-    for name, points, line_height in [("Table text", 9.5, 1.12), ("Caption text", 9.4, 1.23)]:
+    for name, points, line_height in [("Table text", 9.5, 16), ("Caption text", 9.4, 16)]:
         style = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style.base_style = doc.styles["Normal"]
         style.font.size = Pt(points)
-        style.paragraph_format.line_spacing = line_height
+        style.paragraph_format.line_spacing = Pt(line_height)
         style.paragraph_format.space_after = Pt(0 if name == "Table text" else 5)
+    footer_style = doc.styles["Footer"]
+    footer_style.font.name = FONT
+    footer_style.font.color.rgb = RGBColor(0, 0, 0)
+    set_font(footer_style._element.get_or_add_rPr().rFonts)
     footer = section.footer.paragraphs[0]
+    footer.style = footer_style
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     run = footer.add_run("第 ")
     run.font.size = Pt(9)
@@ -102,10 +118,9 @@ def table(doc, headers, rows, widths, align_first=True):
             run = paragraph.add_run(str(value))
             if i == 0:
                 run.bold = True
-                run.font.color.rgb = RGBColor(255, 255, 255)
-            shade = OxmlElement("w:shd")
-            shade.set(qn("w:fill"), DARK if i == 0 else ("F0F5F8" if i % 2 == 0 else "FFFFFF"))
-            cell._tc.get_or_add_tcPr().append(shade)
+                shade = OxmlElement("w:shd")
+                shade.set(qn("w:fill"), TABLE_HEADER)
+                cell._tc.get_or_add_tcPr().append(shade)
     return grid
 
 
@@ -386,7 +401,9 @@ def build(run, output):
           [1.87, 1.20, 1.20, 1.37, 1.30])
     caption(doc, "每日淨值相對起始資金的變化")
     doc.add_picture(str(run / "nav_comparison.png"), width=Inches(6.72))
-    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    chart_paragraph = doc.paragraphs[-1]
+    chart_paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    chart_paragraph.paragraph_format.line_spacing = 1.0
     doc.add_paragraph(
         f"A 發出 {trades['association']['up_signals']} 筆大漲訊號，完成 {trades['association']['completed_trades']} 筆交易。"
         "D 的分類表現仍須搭配進場方向的錯判解讀。分類報酬從 t 收盤起算，模擬買入價則是 t+1 開盤，"

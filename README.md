@@ -28,7 +28,7 @@ python -m src.report --run results/runs/reproduction --output /tmp/taiwan_stock_
 python -m src.verify --run results/runs/reproduction --report /tmp/taiwan_stock_report.docx
 ```
 
-抓取只在重建資料快照時需要網路。若已持有本次快照，可跳過下載，將完整的行情 CSV、日曆和 `manifest.csv` 放入 `data/raw/`，或用 `--raw` 指定其他資料夾。重抓前先備份現有原檔。程式會核對每個資料檔的 SHA-256 以及查詢範圍。資料商可能修訂歷史資料，`data/manifest.csv` 保存本次正式執行的來源、原檔校驗、期間與筆數。完整依賴與字型不同時，Word 的呈現可能略有差異。報告使用 Noto Sans CJK TC。
+抓取只在重建資料快照時需要網路。若已持有本次快照，可跳過下載，將完整的行情 CSV、日曆和 `manifest.csv` 放入 `data/raw/`，或用 `--raw` 指定其他資料夾。重抓前先備份現有原檔。程式會核對每個資料檔的 SHA-256 以及查詢範圍。資料商可能修訂歷史資料，`data/manifest.csv` 保存本次正式執行的來源、原檔校驗、期間與筆數。完整依賴與字型不同時，Word 的呈現可能略有差異。報告文字使用新細明體（PMingLiU）。請用已安裝新細明體的 Word 開啟以取得指定版面。
 
 如果沿用本次正式快照，可驗證計算結果與正式執行一致。
 
