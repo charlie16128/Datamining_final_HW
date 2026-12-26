@@ -1,0 +1,4 @@
+method,signal_rows,up_signals,completed_trades,initial_nav,final_nav,net_return,max_drawdown,open_at_end,cancelled_buys,delayed_exits
+baseline,2258,36,33,1000000.0,984637.903757598,-0.015362096242402035,0.03170735774381539,0,0,0
+association,2258,0,0,1000000.0,1000000.0,0.0,0.0,0,0,0
+anomaly,2258,460,246,1000000.0,834880.5071455764,-0.16511949285442362,0.2412800515753466,0,0,0

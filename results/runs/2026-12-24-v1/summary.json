@@ -1,0 +1,306 @@
+{
+  "run_id": "2026-12-24-v1",
+  "started_at": "2026-12-26T10:22:49+08:00",
+  "session_end": "2026-12-24",
+  "package_versions": {
+    "numpy": "2.3.5",
+    "pandas": "3.1.2",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "mlxtend": "0.25.0",
+    "matplotlib": "3.10.8",
+    "yfinance": "1.9.0",
+    "python-docx": "1.2.0"
+  },
+  "phases": {
+    "train": {
+      "start": "2016-01-04",
+      "end": "2024-12-26",
+      "classes": {
+        "1": 807,
+        "0": 18075,
+        "-1": 566
+      },
+      "eligible": 20143,
+      "evaluated": 19448,
+      "exclusions": {
+        "kept": 19448,
+        "missing_or_invalid_quote": 1259,
+        "corporate_action_in_window": 1213,
+        "window_or_phase_boundary": 30
+      }
+    },
+    "validation": {
+      "start": "2025-01-02",
+      "end": "2025-12-26",
+      "classes": {
+        "1": 125,
+        "0": 1894,
+        "-1": 112
+      },
+      "eligible": 2230,
+      "evaluated": 2131,
+      "exclusions": {
+        "kept": 2131,
+        "corporate_action_in_window": 157,
+        "missing_or_invalid_quote": 112,
+        "window_or_phase_boundary": 30
+      }
+    },
+    "test": {
+      "start": "2026-01-02",
+      "end": "2026-12-21",
+      "classes": {
+        "1": 304,
+        "0": 1677,
+        "-1": 206
+      },
+      "eligible": 2258,
+      "evaluated": 2187,
+      "exclusions": {
+        "kept": 2187,
+        "corporate_action_in_window": 153,
+        "window_or_phase_boundary": 30
+      }
+    }
+  },
+  "fixed": {
+    "baseline": {
+      "radius": 2.5,
+      "candidate_up": 807,
+      "candidate_down": 566,
+      "retained_up": 19,
+      "retained_down": 9,
+      "no_match_rate": 0.989206945096199,
+      "macro_f1": 0.32736584310797207
+    },
+    "association": {
+      "min_support": 0.02,
+      "min_confidence": 0.4,
+      "rule_count": 1989,
+      "no_match_rate": 0.0028155795401220087,
+      "macro_f1": 0.31370600414078675
+    },
+    "anomaly": {
+      "neighbors": 20,
+      "normal_score_quantile": 0.9,
+      "threshold": 1.3565795496032087,
+      "flagged_rate": 0.12013139371187236,
+      "macro_f1": 0.38805420107372574
+    }
+  },
+  "metrics": [
+    {
+      "method": "baseline",
+      "accuracy": 0.7530864197530864,
+      "macro_f1": 0.2993357872469163,
+      "up_f1": 0.029585798816568046,
+      "flat_f1": 0.8591623036649214,
+      "down_f1": 0.009259259259259259,
+      "test_n": 2187
+    },
+    {
+      "method": "association",
+      "accuracy": 0.766803840877915,
+      "macro_f1": 0.2893374741200828,
+      "up_f1": 0.0,
+      "flat_f1": 0.8680124223602484,
+      "down_f1": 0.0,
+      "test_n": 2187
+    },
+    {
+      "method": "anomaly",
+      "accuracy": 0.6227709190672154,
+      "macro_f1": 0.4219573144503655,
+      "up_f1": 0.27770360480640854,
+      "flat_f1": 0.7816465994142532,
+      "down_f1": 0.20652173913043478,
+      "test_n": 2187
+    }
+  ],
+  "backtests": {
+    "baseline": {
+      "signal_rows": 2258,
+      "up_signals": 36,
+      "completed_trades": 33,
+      "initial_nav": 1000000.0,
+      "final_nav": 984637.903757598,
+      "net_return": -0.015362096242402035,
+      "max_drawdown": 0.03170735774381539,
+      "open_at_end": 0,
+      "cancelled_buys": 0,
+      "delayed_exits": 0
+    },
+    "association": {
+      "signal_rows": 2258,
+      "up_signals": 0,
+      "completed_trades": 0,
+      "initial_nav": 1000000.0,
+      "final_nav": 1000000.0,
+      "net_return": 0.0,
+      "max_drawdown": 0.0,
+      "open_at_end": 0,
+      "cancelled_buys": 0,
+      "delayed_exits": 0
+    },
+    "anomaly": {
+      "signal_rows": 2258,
+      "up_signals": 460,
+      "completed_trades": 246,
+      "initial_nav": 1000000.0,
+      "final_nav": 834880.5071455764,
+      "net_return": -0.16511949285442362,
+      "max_drawdown": 0.2412800515753466,
+      "open_at_end": 0,
+      "cancelled_buys": 0,
+      "delayed_exits": 0
+    }
+  },
+  "anomaly_errors": {
+    "missed_up": 124,
+    "missed_down": 71,
+    "false_alarm_flat": 476,
+    "directional_passed": 315,
+    "wrong_direction": 154,
+    "wrong_direction_rate": 0.4888888888888889
+  },
+  "coverage": {
+    "baseline": {
+      "no_match": 2143,
+      "no_match_rate": 0.9798811156835848,
+      "no_match_actual_extreme": 502
+    },
+    "association": {
+      "no_match": 36,
+      "no_match_rate": 0.01646090534979424,
+      "no_match_actual_extreme": 20,
+      "actual_extreme_with_flat_rule": 490
+    }
+  },
+  "examples": [
+    {
+      "reason": "大跌樣本中三法預測分歧的第一筆",
+      "ticker": "1301.TW",
+      "signal_date": "2026-01-27",
+      "label": -1,
+      "methods": {
+        "baseline": 0,
+        "association": 0,
+        "anomaly": 1
+      },
+      "return_3d": -0.07254903456744022,
+      "baseline": {
+        "down_distance": null,
+        "down_pattern": "",
+        "no_match": true,
+        "opposite_tie": false,
+        "up_distance": null,
+        "up_pattern": ""
+      },
+      "association": {
+        "no_match": false,
+        "rule_id": "R0384"
+      },
+      "anomaly": {
+        "anomaly_score": 1.8755906097697828,
+        "flagged": true,
+        "threshold": 1.3565795496032087,
+        "up_probability": 0.6010819274495134
+      }
+    },
+    {
+      "reason": "大漲樣本中三法預測分歧的第一筆",
+      "ticker": "2303.TW",
+      "signal_date": "2026-01-13",
+      "label": 1,
+      "methods": {
+        "baseline": 0,
+        "association": 0,
+        "anomaly": 1
+      },
+      "return_3d": 0.06557374087547374,
+      "baseline": {
+        "down_distance": null,
+        "down_pattern": "",
+        "no_match": true,
+        "opposite_tie": false,
+        "up_distance": null,
+        "up_pattern": ""
+      },
+      "association": {
+        "no_match": false,
+        "rule_id": "R1939"
+      },
+      "anomaly": {
+        "anomaly_score": 1.393670068907283,
+        "flagged": true,
+        "threshold": 1.3565795496032087,
+        "up_probability": 0.6731143415262135
+      }
+    },
+    {
+      "reason": "D 第一階段漏掉實際大幅漲跌的第一筆",
+      "ticker": "1301.TW",
+      "signal_date": "2026-01-02",
+      "label": 1,
+      "methods": {
+        "baseline": 0,
+        "association": 0,
+        "anomaly": 0
+      },
+      "return_3d": 0.05721718385659824,
+      "baseline": {
+        "down_distance": null,
+        "down_pattern": "",
+        "no_match": true,
+        "opposite_tie": false,
+        "up_distance": null,
+        "up_pattern": ""
+      },
+      "association": {
+        "no_match": false,
+        "rule_id": "R1371"
+      },
+      "anomaly": {
+        "anomaly_score": 1.1895657909044526,
+        "flagged": false,
+        "threshold": 1.3565795496032087,
+        "up_probability": null
+      }
+    },
+    {
+      "reason": "D 第二階段判反方向的第一筆",
+      "ticker": "2303.TW",
+      "signal_date": "2026-01-16",
+      "label": 1,
+      "methods": {
+        "baseline": 0,
+        "association": 0,
+        "anomaly": -1
+      },
+      "return_3d": 0.1692307953141694,
+      "baseline": {
+        "down_distance": null,
+        "down_pattern": "",
+        "no_match": true,
+        "opposite_tie": false,
+        "up_distance": null,
+        "up_pattern": ""
+      },
+      "association": {
+        "no_match": false,
+        "rule_id": "R0257"
+      },
+      "anomaly": {
+        "anomaly_score": 1.6418935823073126,
+        "flagged": true,
+        "threshold": 1.3565795496032087,
+        "up_probability": 0.4819420412680801
+      }
+    }
+  ],
+  "hand_sample": {
+    "ticker": "2330.TW",
+    "date": "2016-01-04"
+  }
+}

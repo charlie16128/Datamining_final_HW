@@ -1,0 +1,29 @@
+{
+  "config_sha256": "36672c222c4626cb77a7ba230d8d9aac90b112f908d7134682b2b45de57ff7bd",
+  "source_manifest_sha256": "eb37999d5266dadabfb019c3877eead1b2c36d0b60c44d3be0b5a54b7ce59192",
+  "selected_on_validation": {
+    "baseline": {
+      "radius": 2.5,
+      "candidate_up": 807,
+      "candidate_down": 566,
+      "retained_up": 19,
+      "retained_down": 9,
+      "no_match_rate": 0.989206945096199,
+      "macro_f1": 0.32736584310797207
+    },
+    "association": {
+      "min_support": 0.02,
+      "min_confidence": 0.4,
+      "rule_count": 1989,
+      "no_match_rate": 0.0028155795401220087,
+      "macro_f1": 0.31370600414078675
+    },
+    "anomaly": {
+      "neighbors": 20,
+      "normal_score_quantile": 0.9,
+      "threshold": 1.3565795496032087,
+      "flagged_rate": 0.12013139371187236,
+      "macro_f1": 0.38805420107372574
+    }
+  }
+}
